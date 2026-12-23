@@ -42,11 +42,12 @@ export default function RegistrationButton({ activityId, initialRegistration, is
       setError("Une erreur est survenue. Réessaie.")
     } else {
       // Recharger la vraie donnée pour avoir le bon ID et statut
+      const { data: { user } } = await supabase.auth.getUser()
       const { data: realReg } = await supabase
         .from('event_registrations')
         .select('*')
         .eq('activity_id', activityId)
-        .eq('user_id', 'me') // Remplacer par l'id réel du user si besoin, mais RLS filtre déjà
+        .eq('user_id', user?.id ?? '')
         .single()
       
       if (realReg) setRegistration(realReg)
